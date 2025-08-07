@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <title>Little Sprouts – Premium Day-Care & Preschool</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Where tiny minds blossom. Premium day-care & preschool for ages 6 weeks – 5 years.">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+  <script src="https://unpkg.com/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://unpkg.com/gsap@3/dist/ScrollTrigger.min.js"></script>
+  <style>
+    :root{
+      --peach:#ffcdb2;
+      --sky:#bde0fe;
+      --mint:#caffbf;
+      --lav:#d8bbff;
+      --pink:#ffc8dd;
+      --text:#333;
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Poppins',sans-serif;color:var(--text);background:#fffdf9;overflow-x:hidden}
+    .btn{
+      display:inline-block;padding:14px 32px;border-radius:50px;font-weight:600;text-decoration:none;transition:.4s cubic-bezier(.175,.885,.32,1.275);
+    }
+    .btn-primary{background:var(--lav);color:#fff;box-shadow:0 8px 24px rgba(216,187,255,.35)}
+    .btn-primary:hover{transform:translateY(-4px) scale(1.05);box-shadow:0 12px 32px rgba(216,187,255,.55)}
+    .btn-outline{border:2px solid var(--lav);color:var(--lav)}
+    .btn-outline:hover{background:var(--lav);color:#fff;transform:translateY(-4px)}
+
+    /* NAV – glass */
+    nav{
+      position:fixed;top:0;left:0;right:0;z-index:40;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:12px 32px;
+      background:rgba(255,255,255,.3);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(255,255,255,.4);
+    }
+    nav a{color:var(--text);margin:0 16px;font-weight:600;text-decoration:none;transition:.3s}
+    nav a:hover{color:var(--lav)}
+
+    /* HERO */
+    .hero{
+      display:flex;align-items:center;flex-wrap:wrap;min-height:100vh;padding:120px 32px 80px;
+    }
+    .hero-text{flex:1 1 400px}
+    .hero-text h1{font-family:'Fredoka',cursive;font-size:clamp(2.8rem,5vw,4.5rem);line-height:1.1}
+    .hero-visual{flex:1 1 400px;position:relative;height:60vh}
+    .cloud {
+      position: absolute;
+      width: 120px;
+      top: 10%;
+      left: 27%;
+      opacity: .75;
+    }
+
+    /* Butterfly Styles */
+    .butterfly {
+      position: absolute;
+      width: 44px;
+      height: 33px;
+      top: 40%;
+      right: 10%;
+      z-index: 10;
+      transform-origin: center;
+      animation: fly 10s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .butterfly svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 2px 4px rgba(216,187,255,.5));
+    }
+
+    .wing {
+      transform-origin: 50% 50%;
+      animation: flap 0.8s ease-in-out infinite alternate;
+    }
+
+    .wing.right {
+      animation-name: flap-right;
+    }
+
+    @keyframes flap {
+      0%   { transform: rotate(-5deg); }
+      100% { transform: rotate(10deg); }
+    }
+
+    @keyframes flap-right {
+      0%   { transform: rotate(5deg); }
+      100% { transform: rotate(-10deg); }
+    }
+
+    @keyframes fly {
+      0%  {transform:translate(0,0) rotate(0deg)}
+      25% {transform:translate(40px,-20px) rotate(15deg)}
+      50% {transform:translate(0,-40px) rotate(-10deg)}
+      75% {transform:translate(-40px,-20px) rotate(5deg)}
+      100%{transform:translate(0,0) rotate(0deg)}
+    }
+
+    /* CARDS */
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px}
+    .card{
+      position:relative;background:#fff;border-radius:24px;padding:40px 30px;
+      box-shadow:0 10px 30px rgba(0,0,0,.06);
+      transition:.4s cubic-bezier(.175,.885,.32,1.275);
+      overflow:hidden;
+    }
+    .card:hover{
+      transform:translateY(-10px) scale(1.03);
+      box-shadow:0 20px 40px rgba(0,0,0,.12);
+    }
+    .card::before{
+      content:'';
+      position:absolute;inset:0;
+      background:linear-gradient(135deg,var(--lav),var(--pink));
+      opacity:0;transition:.4s;border-radius:24px;z-index:-1;
+    }
+    .card:hover::before{opacity:.08}
+
+    /* parallax bg */
+    .parallax{position:absolute;top:0;left:0;width:100%;height:100%;z-index:-2;pointer-events:none;overflow:hidden}
+    .parallax img{position:absolute;border-radius:50%;opacity:.15}
+
+    /* sections */
+    section{max-width:1200px;margin:0 auto;padding:120px 32px}
+    h2{text-align:center;font-family:'Fredoka',cursive;font-size:2.5rem;margin-bottom:60px}
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin: 0 auto;
+      max-width: 1200px;
+    }
+    .testimonial-item {
+      background: white;
+      border: 1px solid rgba(0,0,0,0.05);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      padding: 30px;
+      border-radius: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    .testimonial-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    .testimonials p {
+      font-size: 1.1em;
+      line-height: 1.6;
+      color: #444;
+      margin-bottom: 20px;
+      position: relative;
+      padding-left: 20px;
+      font-style: italic;
+    }
+    .testimonials p:before {
+      content: '\201C';
+      font-size: 2.5em;
+      position: absolute;
+      left: -5px;
+      top: -5px;
+      color: var(--lav);
+      opacity: 0.3;
+      font-family: Georgia, serif;
+      line-height: 1;
+    }
+    .testimonials footer {
+      font-weight: 600;
+      color: #666;
+      font-style: italic;
+      text-align: right;
+      font-size: 0.95em;
+      padding-right: 10px;
+    }
+    .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px;text-align:center}
+    .team img{width:140px;height:140px;border-radius:50%;object-fit:cover;margin-bottom:12px}
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+    .gallery img{border-radius:20px;aspect-ratio:1;object-fit:cover;transition:.5s}
+    .gallery img:hover{transform:scale(1.1) rotate(2deg)}
+
+    /* footer */
+    footer{padding:40px 32px;text-align:center}
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" style="font-family:'Fredoka',cursive;font-size:24px">🌱 Little Sprouts</a>
+  <div>
+    <a href="#about">About</a>
+    <a href="#programs">Programs</a>
+    <a href="#team">Team</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact" class="btn btn-primary">Enroll</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="parallax">
+    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSIyMDAiIGN5PSIyMDAiIHI9IjIwMCIgZmlsbD0iI2ZmYzhkZCIvPjwvc3ZnPg==" style="top:10%;left:-5%;width:500px" data-speed="0.2">
+    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxNTAiIHI9IjE1MCIgZmlsbD0iI2JkZTBmZSIvPjwvc3ZnPg==" style="bottom:5%;right:-5%;width:400px" data-speed="0.3">
+  </div>
+  <div class="hero-text" data-scroll>
+    <h1>Where Little Minds <span style="color:var(--lav)">Bloom</span></h1>
+    <p style="margin:24px 0 32px;font-size:1.2em;line-height:1.6">Premium day-care & preschool for ages 6 weeks – 5 years. Play-based curriculum, expert educators, and a home-away-from-home atmosphere.</p>
+    <a href="#contact" class="btn btn-primary">Book a Tour</a>
+  </div>
+  <div class="hero-visual">
+    <lottie-player class="cloud" src="https://assets2.lottiefiles.com/packages/lf20_xlky4kvh.json" background="transparent" speed="1" loop autoplay></lottie-player>
+    <div class="butterfly">
+      <svg viewBox="0 0 80 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Left wing -->
+        <path class="wing left" d="M40 30 C10 0, 0 20, 5 45 C15 55, 35 45, 40 30Z" 
+              fill="var(--lav)" fill-opacity="0.8"/>
+        <!-- Right wing -->
+        <path class="wing right" d="M40 30 C70 0, 80 20, 75 45 C65 55, 45 45, 40 30Z" 
+              fill="var(--lav)" fill-opacity="0.8"/>
+        <!-- Body -->
+        <ellipse cx="40" cy="30" rx="2" ry="10" fill="var(--text)" />
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2 data-scroll>Why Parents Love Us</h2>
+  <div class="cards">
+    <div class="card" data-scroll>
+      <span style="font-size:3rem">🧡</span>
+      <h3>Expert Educators</h3>
+      <p>All teachers hold early-childhood degrees & first-aid certification.</p>
+    </div>
+    <div class="card" data-scroll>
+      <span style="font-size:3rem">🎨</span>
+      <h3>Creative Curriculum</h3>
+      <p>Reggio-inspired projects, music, yoga and outdoor exploration.</p>
+    </div>
+    <div class="card" data-scroll>
+      <span style="font-size:3rem">🥦</span>
+      <h3>Organic Meals</h3>
+      <p>Seasonal menus crafted by pediatric nutritionists, nut-free kitchens.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section id="programs">
+  <h2 data-scroll>Programs</h2>
+  <div class="cards">
+    <div class="card" style="background:var(--peach)" data-scroll>
+      <h3>Infants (6 wks–12 mo)</h3>
+      <p>Individualized schedules, sensory play, cozy nooks & secure attachments.</p>
+    </div>
+    <div class="card" style="background:var(--sky)" data-scroll>
+      <h3>Toddlers (1–2 yrs)</h3>
+      <p>First words, first steps, first friends—guided discovery every day.</p>
+    </div>
+    <div class="card" style="background:var(--mint)" data-scroll>
+      <h3>Preschool (3–5 yrs)</h3>
+      <p>Pre-literacy, numeracy, coding robots, and a full art studio.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" style="background: transparent !important;">
+  <h2 data-scroll style="background: transparent !important;">Happy Families</h2>
+  <div class="testimonials" style="background: transparent !important;">
+    <div class="testimonial-item" data-scroll style="all: initial; background: white !important; border: 1px solid rgba(0,0,0,0.05); border-radius: 12px; padding: 30px; margin: 15px; transition: all 0.3s ease; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+      <p style="all: initial; font-family: 'Poppins', sans-serif; font-size: 1.1em; line-height: 1.6; color: #444; margin-bottom: 20px; position: relative; padding-left: 20px; font-style: italic; background: transparent !important;">
+        <span style="position: absolute; left: 0; top: 0; font-size: 2.5em; color: #d8bbff; opacity: 0.3; font-family: Georgia, serif; line-height: 1;">"</span>
+        My daughter runs into class with a smile every morning. The progress she's made is incredible.
+      </p>
+      <footer style="all: initial; font-family: 'Poppins', sans-serif; font-weight: 600; color: #666; font-style: italic; text-align: right; font-size: 0.95em; padding-right: 10px; background: transparent !important;">— Maya K.</footer>
+    </div>
+    <div class="testimonial-item" data-scroll style="all: initial; background: white !important; border: 1px solid rgba(0,0,0,0.05); border-radius: 12px; padding: 30px; margin: 15px; transition: all 0.3s ease; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+      <p style="all: initial; font-family: 'Poppins', sans-serif; font-size: 1.1em; line-height: 1.6; color: #444; margin-bottom: 20px; position: relative; padding-left: 20px; font-style: italic; background: transparent !important;">
+        <span style="position: absolute; left: 0; top: 0; font-size: 2.5em; color: #d8bbff; opacity: 0.3; font-family: Georgia, serif; line-height: 1;">"</span>
+        The app updates let us see lunch, naps, and art projects in real-time. We're never left guessing.
+      </p>
+      <footer style="all: initial; font-family: 'Poppins', sans-serif; font-weight: 600; color: #666; font-style: italic; text-align: right; font-size: 0.95em; padding-right: 10px; background: transparent !important;">— Daniel R.</footer>
+    </div>
+    <div class="testimonial-item" data-scroll style="all: initial; background: white !important; border: 1px solid rgba(0,0,0,0.05); border-radius: 12px; padding: 30px; margin: 15px; transition: all 0.3s ease; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+      <p style="all: initial; font-family: 'Poppins', sans-serif; font-size: 1.1em; line-height: 1.6; color: #444; margin-bottom: 20px; position: relative; padding-left: 20px; font-style: italic; background: transparent !important;">
+        <span style="position: absolute; left: 0; top: 0; font-size: 2.5em; color: #d8bbff; opacity: 0.3; font-family: Georgia, serif; line-height: 1;">"</span>
+        Nutritious meals, spotless rooms, and educators who truly care. 10/10 recommend.
+      </p>
+      <footer style="all: initial; font-family: 'Poppins', sans-serif; font-weight: 600; color: #666; font-style: italic; text-align: right; font-size: 0.95em; padding-right: 10px; background: transparent !important;">— Leila S.</footer>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <h2 data-scroll>Meet Our Educators</h2>
+  <div class="team">
+    <div data-scroll>
+      <img src="https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?auto=format&fit=crop&w=400&q=60" alt="Ms. Rivera">
+      <h4>Ms. Rivera</h4>
+      <p>Lead Teacher, M.Ed.</p>
+    </div>
+    <div data-scroll>
+      <img src="https://images.unsplash.com/photo-1607990281513-2c110a25bd8c?auto=format&fit=crop&w=400&q=60" alt="Mr. Alex">
+      <h4>Mr. Alex</h4>
+      <p>Music & Movement</p>
+    </div>
+    <div data-scroll>
+      <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=400&q=60" alt="Ms. Jules">
+      <h4>Ms. Jules</h4>
+      <p>Art Studio</p>
+    </div>
+  </div>
+</section>
+
+<!-- VIRTUAL TOUR -->
+<section id="tour">
+  <h2 data-scroll>Virtual Tour</h2>
+  <div class="card" data-scroll style="text-align:center">
+    <lottie-player src="https://assets9.lottiefiles.com/packages/lf20_1pxqjqps.json" background="transparent" speed="1" style="width:300px;height:300px;margin:0 auto" loop autoplay></lottie-player>
+    <p>Take a 360° walk-through from your couch, then schedule an in-person visit.</p>
+    <a href="#" class="btn btn-outline" style="margin-top:20px">Start Tour</a>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <h2 data-scroll>Moments Captured</h2>
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=400&q=60" data-scroll>
+   
+  </div>
+</section>
+
+<!-- PARENT PORTAL -->
+<section id="portal">
+  <h2 data-scroll>Parent Portal</h2>
+  <div class="card" data-scroll style="display:flex; flex-direction: column; gap: 20px; position: relative; padding-bottom: 80px;">
+    <div style="display: flex; gap: 40px; flex-wrap: wrap; align-items: center;">
+      <div style="flex: 1; min-width: 250px;">
+        <h3>Real-Time Updates</h3>
+        <p>Photos, meals, naps, and milestones delivered instantly to your phone.</p>
+      </div>
+      <lottie-player src="https://assets1.lottiefiles.com/packages/lf20_u4yrau.json" background="transparent" speed="1" style="width:250px;height:250px" loop autoplay></lottie-player>
+    </div>
+    <div style="position: absolute; bottom: 30px; left: 30px;">
+      <a href="#" class="btn btn-primary">Download App</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2 data-scroll>Enroll Today</h2>
+  <form class="card" style="max-width:600px;margin:0 auto" onsubmit="alert('Thank you! We will contact you within 24 hrs.');return false">
+    <input type="text" placeholder="Parent Name" required style="width:100%;padding:14px;margin-bottom:16px;border-radius:12px;border:1px solid #ccc">
+    <input type="email" placeholder="Email" required style="width:100%;padding:14px;margin-bottom:16px;border-radius:12px;border:1px solid #ccc">
+    <input type="tel" placeholder="Phone" style="width:100%;padding:14px;margin-bottom:16px;border-radius:12px;border:1px solid #ccc">
+    <select required style="width:100%;padding:14px;margin-bottom:16px;border-radius:12px;border:1px solid #ccc">
+      <option value="">Child's Age Group</option>
+      <option>6 weeks–12 mo</option>
+      <option>1–2 yrs</option>
+      <option>2–3 yrs</option>
+      <option>3–5 yrs</option>
+    </select>
+    <textarea placeholder="Any questions?" rows="3" style="width:100%;padding:14px;margin-bottom:16px;border-radius:12px;border:1px solid #ccc"></textarea>
+    <button type="submit" class="btn btn-primary" style="width:100%">Request a Tour</button>
+  </form>
+</section>
+<footer>
+    
+    <div style="color: #999; font-size: 0.9rem; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(0,0,0,0.05);">
+      © 2024 Little Sprouts. All rights reserved. 
+      <a href="#" style="color: inherit; text-decoration: none; transition: color 0.3s ease; margin-left: 15px;">Privacy Policy</a>
+      <a href="#" style="color: inherit; text-decoration: none; transition: color 0.3s ease; margin-left: 15px;">Terms of Service</a>
+    </div>
+  </div>
+</footer>
+
+<!-- GSAP ScrollTrigger -->
+<script>
+gsap.registerPlugin(ScrollTrigger);
+gsap.utils.toArray('[data-scroll]').forEach(el=>{
+  gsap.from(el,{y:60,opacity:0,duration:.8,ease:"power2.out",scrollTrigger:{trigger:el,start:"top 85%"}});
+});
+gsap.utils.toArray('.parallax img').forEach(img=>{
+  gsap.to(img,{yPercent:-50,ease:"none",scrollTrigger:{trigger:img,start:"top bottom",end:"bottom top",scrub:true}});
+});
+</script>
+
+</body>
+</html>
